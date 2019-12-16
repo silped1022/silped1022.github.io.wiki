@@ -10,7 +10,10 @@
 // 공장 만들기, 비용 아주 높음.
 EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpabook");
 ```
+
 persistence.xml
+```xml
 <persistence-unit name="jpabook">
 ...
 </persistence-unit>
+```
