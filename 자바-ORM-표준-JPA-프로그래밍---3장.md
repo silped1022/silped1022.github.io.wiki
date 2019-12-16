@@ -17,3 +17,8 @@ EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpabook");
 ...
 </persistence-unit>
 ```
+
+```java
+// 공장에서 매니저 생성, 비용 거의 없음.
+EntityManager em = emf.createEntityuManager();
+```
