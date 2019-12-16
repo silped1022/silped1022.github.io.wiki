@@ -47,6 +47,14 @@ member.setId("member1");
 member.setUser("회원1");
 ```
 * 영속(managed) : 영속성 컨텍스트에 저장된 상태
+```java
+em.perstst(member);
+```
 * 준영속(detached) : 영속성 컨텍스트에 저장되었다가 분리된 상태
+```java
+em.detach(member);
+```
 * 삭제(removed) : 삭제된 상태
-
+```java
+em.remove(member);
+```
