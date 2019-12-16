@@ -11,7 +11,7 @@
 EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpabook");
 ```
 
-persistence.xml
+#### persistence.xml
 ```xml
 <persistence-unit name="jpabook">
 ...
