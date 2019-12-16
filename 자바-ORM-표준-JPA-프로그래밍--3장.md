@@ -1,8 +1,9 @@
 ## JPA 제공기능
-`설계부분 - 엔티티와 테이블 매핑`
-`사용부분 - 매핑한 엔티티 사용`
+* 설계부분 - 엔티티와 테이블 매핑
+* 사용부분 - 매핑한 엔티티 사용
 
 ## 3.1 엔티티 매니저 팩토리와 엔티티 매니저
+https://images.velog.io/post-images/conatuseus/38dac7b0-cff5-11e9-825d-1977adc755dc/image.png
 ### EntityManagerFactory
 * 생성 비용 높음
 * 여러 스레드가 동시접근해도 안전함(thread safe)
@@ -73,7 +74,13 @@ em.remove(member);
 * 지연 로딩
 
 ### 3.4.1 엔티티 조회
+#### 영속성 컨텍스트의 내부캐시(1차 캐시) - 영속성 상태의 엔티티 저장
+```java
+//엔티티 생성(비영속)
+Member member = new Memeber();
+member.setId("member1")
+member.setUser("회원1");
+//엔티티 영속
+em.persist(member); //--> @Id="memeber", Entity=Member.entity
+```
 
-***
-
-***
