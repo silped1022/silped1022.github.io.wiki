@@ -53,6 +53,10 @@ em.perstst(member);
 * 준영속(detached) : 영속성 컨텍스트에 저장되었다가 분리된 상태
 ```java
 em.detach(member);
+// 영속성 컨텍스트를 닫거나..
+em.close();
+// 영속성 컨텍스트를 초기화 하거나..
+em.clear();
 ```
 * 삭제(removed) : 삭제된 상태
 ```java
