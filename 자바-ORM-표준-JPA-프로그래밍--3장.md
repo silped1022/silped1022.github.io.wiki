@@ -1,0 +1,41 @@
+## JPA 제공기능
+* 설계부분 - 엔티티와 테이블 매핑
+* 사용부분 - 매핑한 엔티티 사용
+
+## 3.1 엔티티 매니저 팩토리와 엔티티 매니저
+### EntityManagerFactory
+* 생성 비용 높음
+* 여러 스레드가 동시접근해도 안전함(thread safe)
+* 생성 시 connection-pool 생성
+
+### EntityManager
+* 엔티티 저장/수정/삭제/조회 등 처리
+* 엔티티를 저장하는 가상의 데이터베이스로 생각하면 됨.
+* 생성비용 낮음
+* 여러 스레드 동시접근 시 동시성 문제 발생.(non thread safe)
+
+#### persistence.xml
+```xml
+<persistence-unit name="jpabook">
+...
+</persistence-unit>
+```
+
+#### 공장 만들기, 비용 아주 높음.
+```java
+EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpabook");
+```
+
+#### 공장에서 매니저 생성, 비용 거의 없음.
+```java
+EntityManager em = emf.createEntityuManager();
+```
+
+
+## 3.2 영속성 컨텍스트란?
+* 엔티티 영구저장환경
+* 엔티티 매니저 생성 시 하나가 만들어짐
+#### 엔티티 매니저를 사용해 회원 엔티티를 영속성 컨텍스트에 저장
+```java
+em.persist(member);
+```
