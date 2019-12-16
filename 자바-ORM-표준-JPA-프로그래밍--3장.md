@@ -31,7 +31,6 @@ EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpabook");
 EntityManager em = emf.createEntityuManager();
 ```
 
-
 ## 3.2 영속성 컨텍스트란?
 * 엔티티 영구저장환경
 * 엔티티 매니저 생성 시 하나가 만들어짐
@@ -39,3 +38,15 @@ EntityManager em = emf.createEntityuManager();
 ```java
 em.persist(member);
 ```
+
+## 3.3 엔티티의 생명주기
+* 비영속(new/transient) : 영속성 컨텍스트와 전혀 관계없는 상태
+```java
+Member member = new Member();
+member.setId("member1");
+member.setUser("회원1");
+```
+* 영속(managed) : 영속성 컨텍스트에 저장된 상태
+* 준영속(detached) : 영속성 컨텍스트에 저장되었다가 분리된 상태
+* 삭제(removed) : 삭제된 상태
+
